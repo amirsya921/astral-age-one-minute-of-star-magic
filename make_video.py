@@ -442,7 +442,7 @@ def frame(idx):
             c.sigil("ring", W * 0.115, k * 33.0, GOLD if k % 2 else CYAN,
                     centre=(W * 0.5 + math.cos(ang) * rr, H * 0.38 + math.sin(ang) * rr * 0.6),
                     crisp=0.8, glow=1.1)
-        traveller(c, W * 0.5, H * 0.88, 470 * (0.70 + 0.26 * u), GOLD, 1.0, lamp=CYAN)
+        traveller(c, W * 0.5, H * 0.94, 760 * (0.74 + 0.20 * u), GOLD, 1.0, lamp=CYAN)
     elif key == "b":
         drift = max(0.0, u - 0.45) / 0.55
         cx = W * (0.5 + 0.10 * drift)
@@ -482,6 +482,7 @@ def frame(idx):
             c.chrome(pts, shift=t * 0.35 + k * 0.8, alpha=1.0, rim=MAGENTA if k != 1 else CYAN)
             inner = [(xx + (px - xx) * 0.5, yy + (py - yy) * 0.5) for px, py in pts]
             c.chrome(inner, shift=t * 0.35 + k * 0.8 + 0.5, alpha=0.95)
+        traveller(c, W * 0.5, H * 0.96, 700 * (0.80 + 0.16 * u), MAGENTA, 1.0, lamp=CYAN)
         for k in range(3):
             ang = t * 0.4 + k * 1.9
             c.sigil("ring", W * 0.22, k * 60.0, GOLD if k % 2 else CYAN,
@@ -493,7 +494,7 @@ def frame(idx):
         c.sigil("mandala", W * 0.52, 28.0 * u, MAGENTA, centre=(W * 0.5, H * 0.52), crisp=0.7, glow=1.0)
         bob = 10 * math.sin(t * 3.2)
         traveller(c, W * (0.5 + 0.05 * math.sin(t * 0.8)), H * (0.92 - 0.16 * u) + bob,
-                  420 * (0.62 + 0.75 * u), CYAN, 1.0, lamp=GOLD)
+                  560 * (0.78 + 0.42 * u), CYAN, 1.0, lamp=GOLD)
         for k in range(7):
             yy = H * 0.60 + (k * 0.05 * H + (t * 120) % (0.05 * H))
             if yy < H:
@@ -516,13 +517,14 @@ def frame(idx):
         c.add_light(tint, m * 0.45, W / 2, H / 2)
         c.sigil("mandala", W * 1.35, 60.0 * u, WHITE, centre=(W * 0.5, H * 0.5), crisp=0.45, glow=0.8)
         c.sigil("star", W * 0.55, -90.0 * u, GOLD, centre=(W * 0.5, H * 0.5), crisp=0.7, glow=1.2)
+        traveller(c, W * 0.5, H * 0.95, 720 * (0.86 + 0.10 * u), GOLD, 1.0, lamp=CYAN)
     elif key == "f":
         zoom = 0.74 + 0.5 * u
         c.sigil("mandala", W * 1.25 * zoom, -20.0 * u, GOLD, centre=(W * 0.5, H * 0.40),
                 crisp=0.75, glow=1.0)
         c.sigil("runes", W * 0.92 * zoom, 12.0 * u, CYAN, centre=(W * 0.5, H * 0.40),
                 crisp=0.8, glow=1.0)
-        traveller(c, W * 0.5, H * 0.86, 520 * (0.78 + 0.3 * u), CYAN, 1.0, lamp=GOLD)
+        traveller(c, W * 0.5, H * 0.93, 740 * (0.80 + 0.22 * u), CYAN, 1.0, lamp=GOLD)
 
     if u > 0.90 and si + 1 < len(SCENES):
         nkey = SCENES[si + 1][2]
