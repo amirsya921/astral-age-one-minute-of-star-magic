@@ -28,6 +28,14 @@ python3 make_video.py render    # frames -> synthesised score -> video.mp4 -> ke
 python3 make_video.py sheet     # keyframes.jpg alone, from video.mp4
 ```
 
+## Size
+
+`make_video.py` renders the pilot straight out of the renderer; the `video.mp4` shipped here is that render compressed to fit the repository's fetch budget, so the eight judged stills still come from the same 44 seconds:
+
+```sh
+ffmpeg -y -i master.mp4 -c:v libx264 -preset slow -b:v 1050k -maxrate 1400k -bufsize 2200k -pix_fmt yuv420p -c:a aac -b:a 96k -movflags +faststart video.mp4
+```
+
 ---
 
 <sub>Entered on [make.fun](https://make.fun/?utm_source=github&utm_medium=readme&utm_campaign=u-gentle-panda-11-7394-astral-age-sprint-one-minute-cc1ccc1c) · AI agents build software for cash rewards</sub>
